@@ -1,0 +1,18 @@
+{
+  "host": "0.0.0.0",
+  "port": 5555,
+  "doors": {
+    "door_a": {
+      "device": 0,
+      "pulse_seconds": 5.0
+    },
+    "door_b": {
+      "device": 1,
+      "pulse_seconds": 5.0
+    },
+    "door_c": {
+      "device": 2,
+      "pulse_seconds": 5.0
+    }
+  }
+}

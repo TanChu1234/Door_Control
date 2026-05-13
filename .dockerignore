@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+
+.git/
+.gitignore
+.vscode/
+
+.env
+.env.*
+*.log
+
+usb_relay_device.dll

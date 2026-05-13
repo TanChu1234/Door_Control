@@ -1,0 +1,25 @@
+services:
+  door-control:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: door-control-server:latest
+    container_name: door-control
+    restart: unless-stopped
+    environment:
+      DOOR_CONFIG_PATH: /app/door_config.json
+      DOOR_LOG_DIR: /app/logs
+      DOOR_LOG_MAX_BYTES: 5242880
+      DOOR_LOG_BACKUP_COUNT: 5
+    ports:
+      - "5555:5555"
+    privileged: true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    volumes:
+      - /dev:/dev
+      - ./door_config.json:/app/door_config.json:ro
+      - ./logs:/app/logs
